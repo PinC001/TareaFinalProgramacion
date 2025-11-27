@@ -1,0 +1,1 @@
+memberSearchIndex = [{"p":"exercises61","c":"CourseTest","l":"CourseTest()","u":"%3Cinit%3E()"},{"p":"exercises61","c":"CourseTest","l":"main(String[])","u":"main(java.lang.String[])"}];updateSearchResults();

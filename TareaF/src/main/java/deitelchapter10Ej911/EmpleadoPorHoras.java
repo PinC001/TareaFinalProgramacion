@@ -1,0 +1,44 @@
+package deitelchapter10Ej911;
+
+public class EmpleadoPorHoras extends Empleado {
+    private double sueldo;
+    private double horas;
+
+    public EmpleadoPorHoras(String nombre, String apellido, String nss,
+                            double sueldoPorHoras, double horasTrabajadas,
+                            Fecha fechaNacimiento) {
+        super(nombre, apellido, nss, fechaNacimiento);
+        establecerSueldo(sueldoPorHoras);
+        establecerHoras(horasTrabajadas);
+    }
+
+    public void establecerSueldo(double sueldoPorHoras) {
+        sueldo = (sueldoPorHoras < 0.0) ? 0.0 : sueldoPorHoras;
+    }
+
+    public double obtenerSueldo() {
+        return sueldo;
+    }
+
+    public void establecerHoras(double horasTrabajadas) {
+        horas = ((horasTrabajadas >= 0.0) && (horasTrabajadas <= 168.0)) ?
+                horasTrabajadas : 0.0;
+    }
+
+    public double obtenerHoras() {
+        return horas;
+    }
+
+    public double ingresos() {
+        if (obtenerHoras() <= 40)
+            return obtenerSueldo() * obtenerHoras();
+        else
+            return 40 * obtenerSueldo() + (obtenerHoras() - 40) * obtenerSueldo() * 1.5;
+    }
+
+    public String toString() {
+        return String.format("empleado por horas: %s\n%s: $%,.2f; %s: %,.2f",
+            super.toString(), "sueldo por hora", obtenerSueldo(),
+            "horas trabajadas", obtenerHoras());
+    }
+}
